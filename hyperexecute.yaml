@@ -27,12 +27,8 @@ cacheDirectories:
   - node_modules
   - ~/.cache/ms-playwright
 
-globalPre:
-  mode: remote
-  commands:
-    - npm ci
-
 pre:
+  - npm ci
   - node scripts/setup-artifacts.js
 
 testSuites:
