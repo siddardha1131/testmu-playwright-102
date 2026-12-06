@@ -1,0 +1,29 @@
+name: HyperExecute - Playwright 102
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  trigger-hyperexecute:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install HyperExecute CLI
+        run: |
+          curl -s https://downloads.lambdatest.com/hyperexecute | bash
+
+      - name: Run HyperExecute
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+        run: |
+          ./hyperexecute --config hyperexecute.yaml --download-artifacts

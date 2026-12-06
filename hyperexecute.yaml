@@ -1,0 +1,45 @@
+version: 0.1
+
+runson: ${matrix.os}
+matrix:
+  os: [win, linux]
+  browser: [Chrome]
+
+concurrency: 2
+combineTasksInMatrixMode: true
+
+env:
+  CLOUD_TEST: "true"
+  MATRIX_OS: ${matrix.os}
+  MATRIX_BROWSER: ${matrix.browser}
+  BUILD_NAME: "Playwright 102 Assignment"
+  # Create LT_USERNAME and LT_ACCESS_KEY in HyperExecute Secret Management,
+  # then map those secrets to the environment variables below.
+  LT_USERNAME: ${LT_USERNAME}
+  LT_ACCESS_KEY: ${LT_ACCESS_KEY}
+
+cacheKey: "{{ checksum 'package-lock.json' }}"
+cacheDirectories:
+  - node_modules
+  - ~/.cache/ms-playwright
+
+globalPre:
+  - npm ci
+  - npm run install:browsers
+
+pre:
+  - node scripts/setup-artifacts.js
+
+testSuites:
+  - npx playwright test --workers=1
+
+post:
+  - node scripts/list-artifacts.js
+
+mergeArtifacts: true
+uploadArtefacts:
+  - name: Playwright-102-$os-$browser
+    path:
+      - playwright-report
+      - test-results
+      - artifacts
