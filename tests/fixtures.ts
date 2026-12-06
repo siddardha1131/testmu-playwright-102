@@ -50,9 +50,7 @@ export const test = base.extend<AssignmentFixtures>({
         : testInfo.error?.message ?? "Test failed";
       const payload = `lambdatest_action: ${JSON.stringify({ action: "setTestStatus", arguments: { status, remark } })}`;
       await page.evaluate(
-        (hookPayload: string) => {
-          void hookPayload;
-        },
+        (_hookPayload: unknown) => undefined,
         payload,
       ).catch(() => undefined);
     }
