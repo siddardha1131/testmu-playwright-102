@@ -10,8 +10,8 @@ export const test = base.extend<AssignmentFixtures>({
     let context: BrowserContext;
 
     if (process.env.CLOUD_TEST === "true") {
-      const browserName = process.env.MATRIX_BROWSER ?? "Chrome";
-      const platform = process.env.MATRIX_OS === "linux" ? "Linux" : "Windows 10";
+      const browserName = process.env.MATRIX_BROWSER ?? "chrome";
+      const platform = process.platform === "win32" ? "Windows 10" : "Linux";
       const capabilities = {
         browserName,
         browserVersion: "latest",

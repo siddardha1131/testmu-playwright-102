@@ -3,7 +3,6 @@ version: 0.1
 runson: ${matrix.os}
 matrix:
   os: [win, linux]
-  browser: [Chrome]
 
 runtime:
   - language: node
@@ -14,8 +13,7 @@ combineTasksInMatrixMode: true
 
 env:
   CLOUD_TEST: "true"
-  MATRIX_OS: ${matrix.os}
-  MATRIX_BROWSER: ${matrix.browser}
+  MATRIX_BROWSER: "chrome"
   BUILD_NAME: "Playwright 102 Assignment"
   # Create LT_USERNAME and LT_ACCESS_KEY in HyperExecute Secret Management,
   # then map those secrets to the environment variables below.

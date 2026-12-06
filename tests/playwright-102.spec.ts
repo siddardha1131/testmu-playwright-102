@@ -22,6 +22,7 @@ test.describe("Playwright 102 Assignment", () => {
     await page.goto("/selenium-playground/");
     await page.getByRole("link", { name: "Drag & Drop Sliders" }).click();
     await expect(page).toHaveURL(/drag-drop-range-sliders-demo/);
+    await page.waitForLoadState("networkidle");
 
     const slider = page.locator('input[type="range"].sp__range').nth(2);
     await slider.focus();
