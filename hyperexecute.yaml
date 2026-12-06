@@ -31,7 +31,6 @@ globalPre:
   mode: remote
   commands:
     - npm ci
-    - npm run install:browsers
 
 pre:
   - node scripts/setup-artifacts.js
