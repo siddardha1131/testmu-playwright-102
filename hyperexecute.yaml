@@ -40,7 +40,7 @@ post:
 
 mergeArtifacts: true
 uploadArtefacts:
-  - name: Playwright-102-$os-$browser
+  - name: Playwright-102-Reports
     path:
       - playwright-report
       - test-results
