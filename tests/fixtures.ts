@@ -31,9 +31,7 @@ export const test = base.extend<AssignmentFixtures>({
       const wsEndpoint = `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`;
       const engine = browserName === "Firefox" ? firefox : browserName === "WebKit" ? webkit : chromium;
       browser = await engine.connect({ wsEndpoint });
-      context = await browser.newContext({
-        recordVideo: { dir: "artifacts/videos" },
-      });
+      context = await browser.newContext();
     } else {
       browser = await chromium.launch({ headless: true });
       context = await browser.newContext({
