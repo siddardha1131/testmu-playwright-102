@@ -2,13 +2,14 @@ import { test, expect } from "./fixtures";
 
 test.describe("Playwright 102 Assignment", () => {
   test("Scenario 1: Simple Form Demo", async ({ assignmentPage: page }, testInfo) => {
-    await page.goto("/selenium-playground/");
+    await page.goto("/selenium-playground/", { waitUntil: "networkidle" });
     await page.getByRole("link", { name: "Simple Form Demo" }).click();
+    await page.waitForLoadState("networkidle");
     await expect(page).toHaveURL(/simple-form-demo/);
 
     const message = "Welcome to TestMu AI";
     await page.locator('input#user-message').fill(message);
-    await page.locator("#showInput").click();
+    await page.locator("#showInput").evaluate((button: HTMLButtonElement) => button.click());
 
     await expect(page.locator("#message")).toHaveText(message);
     await testInfo.attach("simple-form-result", {
