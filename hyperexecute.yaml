@@ -5,6 +5,10 @@ matrix:
   os: [win, linux]
   browser: [Chrome]
 
+runtime:
+  - language: node
+    version: "22"
+
 concurrency: 2
 combineTasksInMatrixMode: true
 
